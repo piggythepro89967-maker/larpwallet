@@ -3,26 +3,49 @@ name: Build Larp Wallet IPA
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   release:
     types: [published]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: macos-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Check project files
-        run: |
-          ls -la
-          find . -name "*.xcodeproj" -o -name "*.xcworkspace" -o -name "Package.swift"
+      - name: Install XcodeGen
+        run: brew install xcodegen
 
-      - name: Build instructions
-        run: |
-          echo "Repository checked. Configure the actual Xcode project build next."
+      - name: Generate Xcode project
+        working-directory: larp-wallet
+        run: xcodegen generate
 
+      - name: Build iOS app
+        working-directory: larp-wallet
+        run: |
+          xcodebuild \
+            -project LarpWallet.xcodeproj \
+            -scheme LarpWallet \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R larp-wallet/build/Build/Products/Release-iphoneos/LarpWallet.app Payload/
+          zip -r LarpWallet.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: LarpWallet-IPA
+          path: LarpWallet.ipa
