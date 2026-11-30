@@ -1,1 +1,28 @@
 
+name: Build Larp Wallet IPA
+
+on:
+  push:
+    branches:
+      - main
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check project files
+        run: |
+          ls -la
+          find . -name "*.xcodeproj" -o -name "*.xcworkspace" -o -name "Package.swift"
+
+      - name: Build instructions
+        run: |
+          echo "Repository checked. Configure the actual Xcode project build next."
+
