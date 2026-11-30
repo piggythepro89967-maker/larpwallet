@@ -1,0 +1,21 @@
+name: LarpWallet
+options:
+  bundleIdPrefix: com.larpwallet
+  deploymentTarget: {iOS: "15.0"}
+targets:
+  LarpWallet:
+    type: application
+    platform: iOS
+    sources: [LarpWallet, {path: web, buildPhase: resources}]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.larpwallet.app
+        MARKETING_VERSION: 1.0.0
+        CURRENT_PROJECT_VERSION: 1
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Larp Wallet
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"

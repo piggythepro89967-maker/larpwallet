@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Larp Wallet icon maker</title>
+<style>body{background:#000;color:#fff;font-family:-apple-system,Arial,sans-serif;text-align:center;padding:24px}canvas{width:220px;height:220px;border-radius:22%;background:#111;display:block;margin:20px auto}button,input{font:inherit;color:#fff;background:#1c1c1e;border:0;border-radius:12px;padding:12px 18px;margin:6px}</style></head><body>
+<h2>Icon maker</h2><p>Pick any image. It is cropped square and saved as a 1024px PNG. Upload the result to the repo as <b>icon/icon.png</b>.</p>
+<input type="file" id="f" accept="image/*"><canvas id="c" width="1024" height="1024"></canvas><button id="d" disabled>Download icon.png</button>
+<script>var c=document.getElementById('c'),x=c.getContext('2d'),f=document.getElementById('f'),d=document.getElementById('d');
+f.onchange=function(){var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){var m=Math.min(i.width,i.height);x.fillStyle='#000';x.fillRect(0,0,1024,1024);x.drawImage(i,(i.width-m)/2,(i.height-m)/2,m,m,0,0,1024,1024);d.disabled=false};i.src=r.result};r.readAsDataURL(f.files[0])};
+d.onclick=function(){var a=document.createElement('a');a.download='icon.png';a.href=c.toDataURL('image/png');a.click()};</script></body></html>
